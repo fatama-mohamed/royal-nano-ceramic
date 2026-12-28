@@ -873,11 +873,13 @@ body{overflow-x:clip}
 .hero.v5 .hero-refl{position:absolute;left:50%;top:498px;transform:translateX(-50%);width:290px;height:46px;z-index:1;pointer-events:none;filter:blur(3px);
   background:linear-gradient(180deg,rgba(146,186,255,.11) 0%,rgba(146,186,255,.03) 42%,rgba(146,186,255,0) 78%)}
 .hero.v5 .hero3d{position:absolute;left:0;top:248px;width:100%;height:374px;display:block;z-index:2;background:transparent;opacity:0;transition:opacity .45s linear,top .5s ease,height .5s ease;pointer-events:none}
+.hero.v5 .hero3d{display:none!important}
+.hero.v5 .hero-ring{position:absolute;left:9%;right:9%;top:474px;height:28px;border:1px solid rgba(150,190,255,.34);border-radius:50%;z-index:1;pointer-events:none;box-shadow:0 0 26px 2px rgba(30,139,255,.10) inset}
 
 .hero3d-on .hero.v5 .hero3d{opacity:1}
-.hero3d-on .hero.v5 .hero-photo{opacity:0;transition:opacity .45s linear}
-.hero.v5 .hero-photo{position:absolute;left:50%;top:248px;width:169%;max-width:none;margin:0;z-index:1;
-  transform:translateX(-50%);pointer-events:none}
+/* hero is a still now: the photo never fades */
+.hero.v5 .hero-photo{position:absolute;left:0;top:248px;width:100%;max-width:none;margin:0;z-index:1;
+  transform:none;pointer-events:none}
 .hero.v5 .hero-photo img{display:block;width:100%;height:auto;max-width:none}
 .hero.v5 .hero-stage::after{display:none}
 .hero.v5 .hero-sweep{display:none}
@@ -1026,6 +1028,7 @@ body{overflow-x:clip}
 @media (max-width:640px){
   .hero.v5{min-height:0!important;height:800px}
   .hero.v5 .hero-photo{top:276px!important;z-index:3!important;width:100%!important;height:auto!important;left:0!important;transform:none!important}
+  .hero.v5 .hero-ring{left:8%!important;right:8%!important;top:470px!important;height:26px!important}
   .hero.v5 .hero3d{top:290px!important;height:348px!important}
   .hero.v5 .hero-sub{color:#CBD8E8!important;text-shadow:0 2px 10px rgba(0,0,0,.9)}
   .hero.v5 .vf-bar{top:auto!important;bottom:58px!important}
@@ -1105,6 +1108,7 @@ body{overflow-x:clip}
     <div class="hero-media">
       <div class="hero-stage"></div>
       <div class="hero-glow" aria-hidden="true"></div>
+      <div class="hero-ring" aria-hidden="true"></div>
       <div class="hero-refl" aria-hidden="true"></div>
       <canvas class="hero3d" id="hero3d" data-model="car.glb" aria-hidden="true"></canvas>
       <figure class="hero-photo"><img src="cta-car.jpg" alt="عربية رياضية سودا في جراج خرساني بإضاءة زرقا"></figure>
