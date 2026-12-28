@@ -43,7 +43,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   --shadow:0 34px 90px -34px rgba(0,0,0,.95);
   --ease:cubic-bezier(.16,.84,.3,1);
 }
-html{scroll-behavior:smooth}
+html{scroll-behavior:auto}
 body{
   font-family:'Archivo',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
   background:var(--bg);
@@ -854,7 +854,7 @@ body{overflow-x:clip}
 .scene h2{margin:0 0 10px;font-family:'Tajawal',sans-serif;font-weight:900;font-size:clamp(24px,6.6vw,31px);line-height:1.14;color:#fff}
 .scene p{margin:0;font-size:13px;line-height:1.7;color:#93A3B8}
 .scene.sc-thermal .sc-inner{top:112px}
-.hero.v5{position:sticky;top:0;height:100svh;min-height:100vh;min-height:100svh;background:linear-gradient(180deg,#080f1e 0%,#03060d 42%,#000 100%);overflow:hidden}
+.hero.v5{position:relative;top:auto;height:100svh;min-height:100vh;min-height:100svh;background:linear-gradient(180deg,#080f1e 0%,#03060d 42%,#000 100%);overflow:hidden}
 .hero.v5 .hero-media{background:transparent}
 .hero.v5 .hero-stage{inset:0;background:var(--bg)}
 .hero.v5 .hero-stage::before{content:none}
@@ -888,7 +888,9 @@ body{overflow-x:clip}
 .hero.v5 .hero-stage::after{display:none}
 .hero.v5 .hero-sweep{display:none}
 .hero.v5 .hero-veil{background:
-  linear-gradient(180deg,rgba(4,9,22,.62) 0%,rgba(4,9,22,.22) 12%,rgba(4,9,22,0) 26%,rgba(4,9,22,0) 74%,rgba(4,8,18,.55) 88%,var(--bg) 98%)}
+  linear-gradient(180deg,rgba(4,9,22,.55) 0%,rgba(4,9,22,.18) 10%,rgba(4,9,22,0) 22%,rgba(4,9,22,0) 76%,rgba(4,8,18,.5) 90%,var(--bg) 99%);
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.35) 150px,#000 230px,#000 100%);
+  mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.35) 150px,#000 230px,#000 100%)}
 .hero.v5 .hero-veil::after{display:none}
 
 .hero.v5 .hero-slide{position:absolute;top:386px;left:calc(50% + 2px);width:88%;margin:0;opacity:0;
@@ -910,9 +912,9 @@ body{overflow-x:clip}
 .hero.v5 .hero-swap{position:absolute;left:0;right:0;top:176px;padding:0 24px;z-index:5;opacity:0;pointer-events:none}
 .hero.v5 .hero-swap span{display:block;font-family:'Tajawal',sans-serif;font-weight:900;font-size:clamp(25px,6.9vw,33px);line-height:1.16;color:var(--blue);text-align:right}
 .hero.v5 h1{font-size:34px;line-height:1.06;font-weight:900;letter-spacing:0}
-.hero.v5 h1 span{opacity:1!important;transform:none!important;animation:none!important}
+.hero.v5 h1 span{opacity:1!important;transform:none!important;animation:none!important;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.75)}
 .hero.v5 h1 .blue{color:var(--blue)}
-.hero.v5 .hero-sub{margin-top:10px;font-size:13px;line-height:1.6;color:#93A3B8;max-width:340px;
+.hero.v5 .hero-sub{margin-top:10px;font-size:13px;line-height:1.6;color:#e6edf7;max-width:340px;text-shadow:0 1px 10px rgba(0,0,0,.85);
   opacity:1!important;animation:none!important;transform:none!important}
 
 .vf-cap{position:absolute;top:214px;right:24px;left:24px;z-index:5;display:flex;align-items:center;gap:9px;
@@ -1035,7 +1037,7 @@ body{overflow-x:clip}
   .hero.v5 .i8-glow{top:250px!important;height:360px!important;width:100%!important}
   .hero.v5 .vf-bar{bottom:22px!important}
   .hero.v5 .hero3d{top:290px!important;height:348px!important}
-  .hero.v5 .hero-sub{color:#CBD8E8!important;text-shadow:0 2px 10px rgba(0,0,0,.9)}
+  .hero.v5 .hero-sub{color:#e6edf7!important;text-shadow:0 1px 12px rgba(0,0,0,.9)}
   .hero.v5 .vf-bar{top:auto!important;bottom:58px!important}
   .hero.v5 .hero-foot{bottom:18px!important}
 }
