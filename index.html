@@ -1352,20 +1352,49 @@ body{overflow-x:clip}
       <div class="work-head">
         <div class="sec-head reveal" style="margin-bottom:0">
           <h2>أعمالنا<span class="bar"></span></h2>
+          <p class="work-sub">شغل حقيقي من استوديو Royal Nano Ceramic — عربيات دخلت بحماية كاملة وخرجت بلمعة نانو سيراميك.</p>
         </div>
       </div>
+
+      <figure class="work-lead reveal">
+        <img src="work-01.webp" alt="عربية سودا لامعة بعد الحماية والنانو سيراميك في استوديو Royal Nano Ceramic" loading="lazy" decoding="async">
+        <figcaption><span>حماية كاملة + نانو سيراميك</span><em>ROYAL NANO CERAMIC</em></figcaption>
+      </figure>
+
+      <div class="rn-ba reveal">
+        <div class="ba-wrap" id="baWrap" role="slider" tabindex="0" aria-label="قبل وبعد — اسحب الخط" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+          <img src="ba-after.webp" alt="نفس العربية بعد التلميع والنانو سيراميك — دهان صافي ولمعة">
+          <div class="ba-top" id="baTop">
+            <img src="ba-before.webp" alt="نفس العربية قبل التلميع — دهان باهت وخدوش خفيفة">
+          </div>
+          <div class="ba-line" id="baLine"></div>
+          <div class="ba-handle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></div>
+          <span class="ba-tag rn-tag-r">قبل</span>
+          <span class="ba-tag rn-tag-l">بعد</span>
+        </div>
+        <p class="ba-cap">اسحب الخط يمين وشمال — نفس العربية ونفس الكادر، الفرق في التلميع والحماية.</p>
+      </div>
+
       <div class="work-grid" id="workGrid">
-        <figure class="work-tile">
-          <img src="work-ppf.jpg" alt="حماية الطلاء على عربية سودا">
-          <figcaption>حماية الطلاء</figcaption>
+        <figure class="work-tile wide">
+          <img src="work-02.webp" alt="عربية زرقا واقفة في استوديو Royal Nano Ceramic بعد التلميع والنانو سيراميك" loading="lazy" decoding="async">
+          <figcaption>نانو سيراميك — تلميع وحماية</figcaption>
         </figure>
         <figure class="work-tile">
-          <img src="work-nano.jpg" alt="لمعة النانو سيراميك على عربية سودا">
+          <img src="work-03.webp" alt="ضهر عربية سودا لامع بعد الحماية" loading="lazy" decoding="async">
+          <figcaption>حماية PPF</figcaption>
+        </figure>
+        <figure class="work-tile">
+          <img src="work-04.webp" alt="عربية بيضا بعد الحماية الكاملة" loading="lazy" decoding="async">
           <figcaption>نانو سيراميك</figcaption>
         </figure>
         <figure class="work-tile">
-          <img src="work-gloss.jpg" alt="لمعة الدهان بعد الحماية">
-          <figcaption>تلميع</figcaption>
+          <img src="work-05.webp" alt="تفاصيل الدهان الأزرق بعد التلميع" loading="lazy" decoding="async">
+          <figcaption>تلميع وحماية</figcaption>
+        </figure>
+        <figure class="work-tile">
+          <img src="work-06.webp" alt="ضهر عربية بيضا بعد النانو سيراميك" loading="lazy" decoding="async">
+          <figcaption>حماية PPF</figcaption>
         </figure>
       </div>
     </div>
@@ -1474,16 +1503,20 @@ body{overflow-x:clip}
     var handle = $('.ba-handle', wrap);
     var dragging = false;
 
+    var pct = 50;
     function setPct(p) {
       p = Math.max(2, Math.min(98, p));
-      before.style.clipPath = 'inset(0 ' + (100 - p) + '% 0 0)';
-      line.style.left = p + '%';
-      handle.style.left = p + '%';
+      pct = p;
+      /* RTL: «قبل» sits on the right, so the before layer is clipped from the left */
+      before.style.clipPath = 'inset(0 0 0 ' + (100 - p) + '%)';
+      line.style.left = (100 - p) + '%';
+      handle.style.left = (100 - p) + '%';
+      wrap.setAttribute('aria-valuenow', Math.round(p));
     }
     function fromEvent(e) {
       var r = wrap.getBoundingClientRect();
       var x = (e.touches ? e.touches[0].clientX : e.clientX) - r.left;
-      setPct((x / r.width) * 100);
+      setPct(100 - (x / r.width) * 100);
     }
     wrap.addEventListener('pointerdown', function (e) {
       dragging = true; try { wrap.setPointerCapture(e.pointerId); } catch (err) {} fromEvent(e);
@@ -1497,6 +1530,10 @@ body{overflow-x:clip}
     wrap.addEventListener('mousedown', function (e) { dragging = true; fromEvent(e); });
     window.addEventListener('mousemove', function (e) { if (dragging) fromEvent(e); });
     window.addEventListener('mouseup', function () { dragging = false; });
+    wrap.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') { setPct(pct - 5); e.preventDefault(); }
+      if (e.key === 'ArrowRight') { setPct(pct + 5); e.preventDefault(); }
+    });
     setPct(50);
   }
 
@@ -1750,6 +1787,31 @@ body{overflow-x:clip}
 .c-act{font-size:.82rem;font-weight:700;padding:6px 14px;border-radius:999px;border:1px solid rgba(63,201,255,.35);color:#CFE8F7;text-decoration:none}
 .c-act-wa{background:rgba(63,201,255,.14);border-color:rgba(63,201,255,.55);color:#fff}
 @media(max-width:700px){.contact-row{grid-template-columns:1fr}}
+.work-sub{margin:10px 0 0;font-size:.9rem;line-height:1.85;color:#9DB2C9;max-width:56ch}
+.work-grid{gap:12px}
+.work-tile figcaption{opacity:1;transform:none;font-size:.72rem;letter-spacing:.02em;padding:12px 14px;background:linear-gradient(180deg,transparent,rgba(4,8,14,.9));font-weight:700;color:#E9F4FB}
+.work-tile figcaption span{font-weight:800;color:#F2F8FD}
+.work-tile figcaption em{font-size:.6rem;letter-spacing:.16em;color:#7FD8F5;text-transform:uppercase;font-weight:700}
+.work-grid .work-lead{grid-column:1/-1;aspect-ratio:16/10}
+.work-grid .work-lead img{object-position:50% 46%}
+.work-grid .work-lead figcaption{font-size:.86rem;padding:18px 20px}
+@media(max-width:700px){.work-grid .work-lead{aspect-ratio:4/3}.work-sub{font-size:.84rem;max-width:none}}
+.work-lead{position:relative;margin:0 0 12px;border-radius:var(--r-lg);overflow:hidden;border:1px solid var(--line);background:#091426}
+.work-lead img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;transition:transform .9s var(--ease)}
+.work-lead:hover img{transform:scale(1.03)}
+.work-lead figcaption{position:absolute;inset:auto 0 0 0;padding:18px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;background:linear-gradient(180deg,transparent,rgba(4,8,14,.92));font-size:.86rem;font-weight:800;color:#F2F8FD}
+.work-lead figcaption em{font-style:normal;font-size:.6rem;letter-spacing:.16em;color:#7FD8F5;font-weight:700;text-transform:uppercase}
+.rn-ba{margin:0}
+.rn-ba .ba-wrap{height:auto;aspect-ratio:4/3;border-radius:var(--r-lg)}
+.rn-ba .ba-wrap img{object-fit:cover}
+.rn-ba .ba-handle{width:52px;height:52px}
+.rn-ba .ba-tag{font-size:.66rem;letter-spacing:.12em;padding:7px 12px}
+.rn-tag-r{right:14px;left:auto;bottom:14px}
+.rn-tag-l{left:14px;right:auto;bottom:14px}
+.ba-cap{margin:10px 0 20px;font-size:.8rem;line-height:1.75;color:#93A6BC}
+.work-grid{grid-template-columns:repeat(2,1fr);gap:12px}
+.work-grid .work-tile:first-child{grid-column:1/-1;aspect-ratio:16/9}
+@media(max-width:700px){.work-lead img{aspect-ratio:4/3}.rn-ba .ba-wrap{aspect-ratio:4/3}.ba-cap{font-size:.76rem}.work-grid .work-tile:first-child{aspect-ratio:16/9}}
 </style>
 </body>
 
