@@ -880,7 +880,7 @@ body{overflow-x:clip}
 /* hero is a still now: the photo never fades */
 .hero.v5 .hero-photo{position:absolute;left:50%;top:232px;width:100%;max-width:780px;margin:0;z-index:1;
   transform:translateX(-50%);pointer-events:none}
-.hero.v5 .hero-photo img{display:block;width:100%;height:auto;max-width:none;animation:i8in 1.15s cubic-bezier(.22,.61,.36,1) .12s both}
+.hero.v5 .hero-photo img{display:block;width:100%;height:auto;max-width:none;-webkit-mask-image:radial-gradient(ellipse 88% 84% at 50% 52%,#000 64%,rgba(0,0,0,.7) 85%,rgba(0,0,0,0) 100%);mask-image:radial-gradient(ellipse 88% 84% at 50% 52%,#000 64%,rgba(0,0,0,.7) 85%,rgba(0,0,0,0) 100%);animation:i8in 1.15s cubic-bezier(.22,.61,.36,1) .12s both}
 @keyframes i8in{from{opacity:0;transform:translateY(20px) scale(.975)}to{opacity:1;transform:none}}
 .hero.v5 .i8-sheen{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;background:linear-gradient(104deg,transparent 34%,rgba(120,185,255,.16) 46%,rgba(205,232,255,.34) 51%,rgba(120,185,255,.14) 57%,transparent 68%);transform:translateX(-130%);animation:i8sweep 2.4s ease-out 1.15s 1 both}
 @keyframes i8sweep{to{transform:translateX(130%)}}
